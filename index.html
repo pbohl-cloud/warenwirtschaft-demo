@@ -382,6 +382,101 @@ select,.topbar select{background-image:url("data:image/svg+xml,%3Csvg xmlns='htt
 .gly .ln{stroke:rgba(255,255,255,.72);stroke-width:1.4}.gly.lt .ln{stroke:rgba(0,0,0,.22)}
 .gly .st{stroke:var(--c);stroke-width:3}.gly.lt .st{stroke:color-mix(in srgb,var(--c) 75%,#000)}
 .gly .el{fill:rgba(0,0,0,.25);stroke:none}.gly .bk{stroke:#c7a64a;stroke-width:2}
+
+/* Statusgruppe oben */
+.tbst{display:inline-flex;align-items:stretch;height:40px;border:1px solid var(--line);border-radius:8px;background:var(--panel);overflow:hidden}
+.tbs{display:inline-flex;align-items:center;gap:8px;padding:0 12px;font:inherit;font-size:13px;font-weight:600;color:var(--ink);background:transparent;border:0;border-left:1px solid var(--line);cursor:pointer;white-space:nowrap}
+.tbs:first-child{border-left:0}
+.tbs:hover{background:var(--soft)}
+.tbs svg{width:17px;height:17px;fill:none;stroke:var(--mut);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.tbs em{font-style:normal;font-size:12px;font-weight:700;min-width:20px;height:20px;padding:0 6px;border-radius:5px;display:inline-grid;place-items:center;background:var(--soft2);color:var(--ink);font-variant-numeric:tabular-nums}
+.tbs.od svg{stroke:var(--neg)}.tbs.od em{background:var(--neg);color:#fff}
+.tbs.lv{color:var(--mut);font-weight:500;font-size:12.5px}
+.tbs.lv i{width:7px;height:7px;border-radius:50%;background:var(--pos);box-shadow:0 0 0 3px color-mix(in srgb,var(--pos) 20%,transparent)}
+.tbs.lv.off i{background:var(--warn);box-shadow:0 0 0 3px color-mix(in srgb,var(--warn) 22%,transparent)}
+@media(max-width:1280px){.tbs .lbl2{display:none}.tbs.lv .lbl2{display:none}}
+
+/* Aufgeklappte Zeilen: weiße Karte auf hellem Band */
+tr.sel>td{background:var(--soft)!important;border-bottom-color:transparent!important}
+.xrow>td{background:var(--soft)!important;padding:0 16px 16px 16px!important}
+.xrow .mdx{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:16px 18px!important;margin:0;gap:16px 40px}
+.xrow .thumb{background:var(--soft)!important}
+
+/* Abwicklung Schritt 2 und 3 */
+.pri{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none;vertical-align:-3px;margin-right:6px}
+.fwscan .g.sm .pri{margin-right:5px}
+.fw2{display:grid;grid-template-columns:1.05fr 1fr;gap:18px}
+.fwsec{border:1px solid var(--line);border-radius:8px;padding:14px 16px}
+.fwsh2{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}.fwsh2 b{font-size:13.5px}.fwsh2 small{color:var(--mut);font-size:12px}
+.fwrow{padding:8px 0;border-top:1px solid var(--line)}.fwrow:first-of-type{border-top:0}.fwrow em{margin-left:auto;font-style:normal;font-weight:700;font-variant-numeric:tabular-nums}
+.fwrow .thumb{width:38px!important;height:38px!important}
+.fwdoc{display:flex;align-items:center;gap:12px;padding:9px 0;border-top:1px solid var(--line)}.fwdoc:nth-child(2){border-top:0}
+.fwdoc>span:nth-child(2){flex:1;display:flex;flex-direction:column}.fwdoc b{font-size:13px}.fwdoc small{color:var(--mut);font-size:12px}
+.fwdi{width:32px;height:32px;border-radius:6px;background:var(--soft);display:grid;place-items:center;color:var(--mut)}.fwdi .pri{margin:0}
+.fwok{font-size:12px;color:var(--mut);font-weight:600}
+.fwcar{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.fwcar button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--panel);font:inherit;cursor:pointer;position:relative}
+.fwcar button b{font-size:14px}.fwcar button span{font-size:12px;color:var(--mut)}.fwcar button em{position:absolute;top:10px;right:12px;font-style:normal;font-size:12.5px;font-weight:600;font-variant-numeric:tabular-nums}
+.fwcar button:hover{border-color:color-mix(in srgb,var(--ac) 40%,var(--line))}
+.fwcar button.on{border-color:var(--ac);box-shadow:inset 0 0 0 1px var(--ac);background:var(--acs)}
+.fwkg{display:flex;align-items:center;gap:10px;margin-top:12px}.fwkg label{font-size:12.5px;color:var(--mut);font-weight:600;margin-right:auto}
+.fwkg .fwq input{width:56px;border:0!important;box-shadow:none!important;text-align:center;font:600 14px inherit;min-height:30px!important;padding:0!important;background:transparent;-moz-appearance:textfield}
+.fwkg .fwq input::-webkit-inner-spin-button{display:none}
+.fwadr{display:flex;flex-direction:column;font-size:13.5px;line-height:1.5}.fwadr span{color:var(--mut)}
+.fwf .b .pri{margin-right:8px}
+.fw3{display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:start}
+.fw3l{display:flex;flex-direction:column;align-items:center;gap:10px}
+.fw3lp{width:calc(100mm * .62);height:calc(150mm * .62);overflow:hidden;border:1px solid var(--line);border-radius:6px;box-shadow:0 4px 14px rgba(10,25,40,.08);background:#fff}
+.fw3lp .pvs{transform:scale(.62);transform-origin:top left}
+.fw3ok{display:flex;align-items:center;gap:12px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.fw3ok>span{width:38px;height:38px;border-radius:50%;background:color-mix(in srgb,var(--pos) 14%,transparent);display:grid;place-items:center}.fw3ok svg{width:20px;height:20px;fill:none;stroke:var(--pos);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.fw3ok b{display:block;font-size:16px}.fw3ok small{color:var(--mut)}
+.fw3d{display:grid;grid-template-columns:120px 1fr;gap:10px 12px;margin:14px 0 0;font-size:13.5px}.fw3d dt{color:var(--mut)}.fw3d dd{margin:0;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+@media(max-width:760px){.fw2,.fw3{grid-template-columns:1fr}}
+/* Druckvorschau */
+.box.pvbox{width:min(880px,100%);padding:22px 24px}
+.pvh{display:flex;align-items:baseline;gap:12px;padding-right:44px;margin-bottom:14px}.pvh h2{margin:0;font-size:18px}
+.pvz{background:var(--soft2);border-radius:8px;padding:20px;max-height:62vh;overflow:auto;display:flex;flex-direction:column;align-items:center;gap:16px}
+.pvp{background:#fff;box-shadow:0 2px 10px rgba(10,25,40,.12);overflow:hidden;flex:none}
+.pvz.a4 .pvp{width:calc(210mm * .62);height:calc(297mm * .62)}.pvz.a4 .pvs{transform:scale(.62);transform-origin:top left}
+.pvz.lbl .pvp{width:calc(100mm * .9);height:calc(150mm * .9);border-radius:4px}.pvz.lbl .pvs{transform:scale(.9);transform-origin:top left}
+.pvf{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:16px}
+.pvd{display:flex;align-items:center;gap:8px;flex:1;max-width:380px}.pvd svg{width:20px;height:20px;fill:none;stroke:var(--mut);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}.pvd select{flex:1}
+/* Druckdokumente */
+.pd{-webkit-print-color-adjust:exact;print-color-adjust:exact;background:#fff;color:#14181d;font-family:'IBM Plex Sans',system-ui,sans-serif;box-sizing:border-box;position:relative}
+.pd label{display:block;font-size:8pt;text-transform:uppercase;letter-spacing:.06em;color:#6b7280;font-weight:600;margin-bottom:1mm}
+.pd-a4{width:210mm;min-height:297mm;padding:14mm 15mm 18mm;font-size:10pt;line-height:1.4}
+.pdh{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid #14181d;padding-bottom:5mm}
+.pdf{font-size:9pt;color:#6b7280;font-weight:600}.pdt{font-size:22pt;font-weight:700;letter-spacing:-.01em;margin-top:1mm}.pds{font-size:10pt;color:#4b5563}
+.pdbc{width:62mm;text-align:right}.pdnr{font-size:20pt;font-weight:700;font-variant-numeric:tabular-nums;margin-bottom:1mm}
+.pdbc .bc,.lbt .bc,.pd-lbl>.bc{fill:#000}
+.pdg{display:grid;grid-template-columns:repeat(6,1fr);gap:4mm;padding:5mm 0;border-bottom:1px solid #d1d5db}.pdg b{font-size:10pt}
+.pdadr{display:grid;grid-template-columns:1.3fr 1fr;gap:8mm;padding:5mm 0}.pdadr>div{border:1px solid #d1d5db;border-radius:2mm;padding:3.5mm 4mm;font-size:10.5pt}.pdadr b{font-size:12pt}
+.pdtb{width:100%;border-collapse:collapse;margin-top:2mm}.pdtb th{font-size:8pt;text-transform:uppercase;letter-spacing:.05em;color:#6b7280;text-align:left;padding:2mm 2mm;border-bottom:1.5px solid #14181d;background:none}
+.pdtb td{padding:3mm 2mm;border-bottom:1px solid #e5e7eb;vertical-align:middle;font-size:10pt}.pdtb .n{text-align:right}
+.pdpl{font-family:ui-monospace,Menlo,monospace;font-size:11pt;border:1.5px solid #14181d;border-radius:1.5mm;padding:.5mm 2mm;display:inline-block}
+.pdm{font-family:ui-monospace,Menlo,monospace;font-size:8.5pt;color:#4b5563}
+.pdcb{display:inline-block;width:5mm;height:5mm;border:1.5px solid #14181d;border-radius:1mm}
+.pdsig{display:grid;grid-template-columns:repeat(3,1fr);gap:10mm;margin-top:16mm;font-size:8.5pt;color:#6b7280}.pdsig span{display:block;border-bottom:1px solid #14181d;height:9mm;margin-bottom:1.5mm}
+.pdft{position:absolute;left:15mm;right:15mm;bottom:9mm;font-size:7.5pt;color:#9ca3af;border-top:1px solid #e5e7eb;padding-top:2mm}
+.pdbel .row{display:flex;justify-content:space-between}.pdbel table{width:100%;border-collapse:collapse;margin-top:8mm}.pdbel th,.pdbel td{padding:2.5mm 2mm;border-bottom:1px solid #e5e7eb;text-align:left;font-size:10pt}.pdbel .n{text-align:right}.pdbel .lines>div{display:flex;justify-content:space-between;padding:1.5mm 0}.pdbel .mut{color:#6b7280}
+.pd-lbl{width:100mm;height:150mm;padding:4mm;font-size:9pt;display:flex;flex-direction:column;gap:2.5mm;border:0;overflow:hidden}
+.lbh{display:flex;justify-content:space-between;align-items:center;background:#14181d;color:#fff;margin:-4mm -4mm 0;padding:3mm 4mm}.lbh b{font-size:20pt;letter-spacing:.02em}.lbh span{font-size:9pt;font-weight:600}
+.lbs{font-size:7.5pt;color:#374151;border-bottom:1px solid #14181d;padding-bottom:1.5mm}.lbs small,.lbr small,.lbz small,.lbt small{display:block;font-size:6.5pt;text-transform:uppercase;letter-spacing:.06em;color:#6b7280;font-weight:600}
+.lbr{font-size:12pt;line-height:1.35;flex:1}.lbr b{font-size:13pt}
+.lbz{display:grid;grid-template-columns:1.4fr 1fr .6fr;border:1.5px solid #14181d}.lbz>div{padding:1.5mm 2mm;border-left:1.5px solid #14181d}.lbz>div:first-child{border-left:0}.lbz b{font-size:11pt;font-variant-numeric:tabular-nums}
+.lbt{border-top:1.5px solid #14181d;padding-top:1.5mm}.lbtn{text-align:center;font:600 11pt ui-monospace,Menlo,monospace;letter-spacing:.08em;margin-top:1mm}
+.lbf{display:flex;justify-content:space-between;font-size:7pt;color:#6b7280}
+#prt{display:none}
+@media print{body>*:not(#prt){display:none!important}#prt{display:block!important}#prt .pd{page-break-after:always;break-after:page;box-shadow:none}#prt .pd:last-child{page-break-after:auto;break-after:auto}body{background:#fff!important}}
+.fwrow>span:not(.thumb){display:flex;flex-direction:column;min-width:0;flex:1}
+
+.fwt tr.ok td{background:transparent!important}
+.fwt tr.ok .fwq b{color:var(--pos)}
+.fwck{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;border:1.5px solid var(--line);font-size:10.5px;font-weight:700;color:#a26b00;font-variant-numeric:tabular-nums}
+.fwck.ok{background:var(--pos);border-color:var(--pos)}.fwck.ok svg{width:14px;height:14px;fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.fwck.pt{border-color:#d39a12;width:auto;min-width:24px;padding:0 5px;border-radius:12px}
+.fwfr{display:flex;align-items:center;gap:16px}.fwsum{font-size:13px;color:var(--mut)}.fwsum b{color:var(--ink);font-variant-numeric:tabular-nums}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head><body>
 <div class="banner" id="banner" hidden></div>
 <div class="app"><nav class="side" id="nav" aria-label="Hauptmenü"></nav><div class="col"><div class="topbar" id="topbar"></div><main id="main"><p class="mut">Warenwirtschaft wird geladen …</p></main></div></div>
@@ -1420,7 +1515,7 @@ P.auftr=()=>{if(!OTAB.some(t=>t[0]===ui.auf))ui.auf='neu';ui.otg=ui.otg||{};ui.o
  return`<header class="top lhead"><h1><span>Aufträge</span><button class="help" data-a="help" aria-label="Hilfe" title="Hilfe">?</button></h1><div class="hpop" id="hpop" hidden><p>Reiter folgen dem Ablauf. Welche Filiale versendet, entscheidet das System nach der Regel unter System, Stammdaten, Versand. Zeile aufklappen für Details, Haken setzen für Sammelaktionen.</p></div><a class="b" href="#pick">Pickliste starten</a></header>
  <nav class="utabs">${OTAB.map(([k,t,fn])=>{const n=k==='alle'?'':D.auftr.filter(fn).length;return`<button class="${ui.auf===k?'on':''}" data-a="seg" data-k="auf" data-v="${k}">${t}${n!==''?`<em>${n}</em>`:''}</button>`}).join('')}</nav>
  <div class="ltool"><label class="lsrch">${SVG(MI.srch)}<input data-k="aq" data-live="1" id="aqIn" value="${esc(ui.aq||'')}" placeholder="Auftrag, Kunde, Ort, Filiale" autocomplete="off"></label><span class="lflt"><small>Filter:</small>${OTG.map(([k,t,fn])=>{const n=D.auftr.filter(tb[2]).filter(fn).length;return`<button class="tgl${ui.otg[k]?' on':''}" data-a="oTg" data-k="${k}"><i></i>${t}${n?`<em${k==='od'||k==='bestand'?' class="r"':''}>${n}</em>`:''}</button>`}).join('')}</span><small class="mut" style="margin-left:auto">${l.length} Aufträge</small></div>
- ${sel.length?`<div class="lbatch"><b>${sel.length} ausgewählt</b>${sel.some(o=>o.status==='neu'&&!o.cc)?`<button class="g sm" data-a="oBatchPick">Picken</button>`:''}${sel.some(o=>o.status==='kommissioniert'&&!o.cc)?`<button class="g sm" data-a="oBatchShip">Label erstellen und versenden</button>`:''}<button class="g sm" data-a="oBatchDoc">Belege anzeigen</button><button class="lk" data-a="oSelNone" style="margin-left:auto">Auswahl aufheben</button></div>`:''}
+ ${sel.length?`<div class="lbatch"><b>${sel.length} ausgewählt</b>${sel.some(o=>o.status==='neu'&&!o.cc)?`<button class="g sm" data-a="oBatchPick">Picken</button>`:''}${sel.some(o=>o.status==='kommissioniert'&&!o.cc)?`<button class="g sm" data-a="oBatchShip">Label erstellen und versenden</button>`:''}<button class="g sm" data-a="prBlattSel">Auftragsblätter drucken</button><button class="g sm" data-a="oBatchDoc">Belege anzeigen</button><button class="lk" data-a="oSelNone" style="margin-left:auto">Auswahl aufheben</button></div>`:''}
  ${l.length?`<div class="tbl"><table class="dense"><thead><tr><th style="width:28px"></th><th style="width:28px"><input type="checkbox" data-a="oSelAll" ${allSel?'checked':''} aria-label="Alle auswählen"></th><th>Auftrag</th><th>Vom</th><th>Kunde</th><th>Kanal</th><th>Versand aus</th><th class="n">Betrag</th><th>Monitor</th><th class="n">Aktion</th></tr></thead><tbody>${l.map(o=>{const v=ovk(o),x=ui.ox===o.id,bl=D.belege.filter(b=>b.ref===o.id);return`<tr class="c${oLate(o)?' od':''}${x?' sel':''}" data-a="oTog" data-id="${o.id}"><td><i class="chv${x?' open':''}">${SVG(MI.chev,14)}</i></td><td><input type="checkbox" data-a="oSel" data-id="${o.id}" ${ui.osel[o.id]?'checked':''} aria-label="Auswählen"></td><td><b>${o.nr}</b></td><td>${dd(o.ts)}${oLate(o)?` <span class="odt">${odTxt(o.ts+vfr())}</span>`:''}</td><td>${esc(o.name)} <small class="mut">${esc(o.ort)}</small></td><td>${esc(o.cc?'Click and Collect':kanname(o.kanal))}</td><td>${esc(fname(ofil(o)))}</td><td class="n">${eur(v.summe)}</td><td>${monitor(o)}</td><td class="n"><span class="racts">${['neu','kommissioniert','bereitgestellt'].includes(o.status)?`<button data-a="${o.status==='bereitgestellt'?'ccDone':'fulfil'}" data-id="${o.id}" title="${o.status==='bereitgestellt'?'Abgeholt':'Abwickeln'}">${SVG(MI.play)}</button>`:''}${bl.length?`<button data-a="belOpen" data-nr="${bl[0].nr}" title="${esc(bl[0].typ)} ${esc(bl[0].nr)}">${SVG(MI.doc)}</button>`:''}${o.track?`<button data-a="oLbl" data-id="${o.id}" title="Label ${esc(o.carrier)}">${SVG(MI.tag)}</button>`:''}</span></td></tr>${x?`<tr class="xrow"><td colspan="10">${oDetail2(o,v)}</td></tr>`:''}`}).join('')}</tbody></table></div>`:empty(q||Object.values(ui.otg).some(Boolean)?'Keine Treffer für Suche oder Filter.':tb[0]==='neu'?'Nichts zu picken. Alles erledigt.':'Keine Aufträge in dieser Ansicht.')}`};
 A.oTg=d=>{ui.otg[d.k]=!ui.otg[d.k]};
 A.oSel=(d,b,e)=>{e&&e.stopPropagation();ui.osel[d.id]=b.checked};
@@ -2160,6 +2255,7 @@ function artLog(a){const l=(D.alog||[]).filter(x=>x.art===a.id).slice().reverse(
  return all.length?`<div class="tbl"><table class="dense"><thead><tr><th>Zeitpunkt</th><th>Benutzer</th><th>Feld</th><th>vorher</th><th>nachher</th></tr></thead><tbody>${all.slice(0,200).map(x=>`<tr><td>${dt(x.ts)}</td><td>${esc(x.user)}</td><td><b>${esc(x.feld)}</b></td><td><small class="mut">${esc(x.alt)||'leer'}</small></td><td>${esc(x.neu)||'<small class="mut">leer</small>'}</td></tr>`).join('')}</tbody></table></div><p class="lead keep" style="margin-top:10px">Jede Änderung am Artikel wird mit Benutzer und Zeitpunkt festgehalten, wie es die GoBD verlangen.</p>`:empty('Noch keine Änderungen an diesem Artikel. Sobald jemand etwas ändert, steht es hier mit Benutzer und Zeitpunkt.')}
 
 /* ---------- Auftragsabwicklung mit Teillieferungen: Positionen mit Mengen, Scan, Teilversand, Rückstand ---------- */
+const PRI='<svg class="pri" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4a1 1 0 0 1-1-1v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6a1 1 0 0 1-1 1h-2"/><path d="M6 14h12v7H6z"/></svg>',DOCI='<svg class="pri" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg>',tm=ts=>new Date(ts).toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'});
 const oQty=o=>oPos(o).reduce((t,p)=>t+p.menge,0);
 const oShipped=o=>Object.values(o.gel||{}).reduce((t,x)=>t+x,0);
 function shipOrder(o,c,w,q){const open=oPos(o);q=q||o.pickQ||Object.fromEntries(open.map(p=>[p.i,p.menge]));const v=ovk(o);
@@ -2175,28 +2271,40 @@ function shipOrder(o,c,w,q){const open=oPos(o);q=q||o.pickQ||Object.fromEntries(
  else{o.status='versendet';o.ev.push([ts,n>1||o.teil?`Teillieferung ${n}: ${st} Stk. mit ${c} versendet, Auftrag vollständig`:'Verpackt, Label '+c+' erstellt'],[ts,'An '+c+' übergeben'])}
  return true}
 /* Einzelabwicklung, neu gestaltet */
-A.fulfil=d=>{const o=G('auftr',d.id);ui.ff={id:o.id,q:{...(o.pickQ||{})},step:o.status==='neu'?1:2,rest:o.restMode||'nach'};ffRender();return false};
+A.fulfil=d=>{const o=G('auftr',d.id);ui.ff={c:null,kg:null,id:o.id,q:{...(o.pickQ||{})},step:o.status==='neu'?1:2,rest:o.restMode||'nach'};ffRender();return false};
 const fwStat=(o)=>o.teil&&o.status==='neu'?['Rückstand','y']:(OSP[o.status]||[o.status,''])
 ffRender=function(){const o=G('auftr',ui.ff.id),f=ofil(o),cc=!!o.cc,st_=ui.ff.step,open=oPos(o),q=ui.ff.q,picked=open.reduce((t,p)=>t+Math.min(q[p.i]||0,p.menge),0),total=oQty(o),partial=picked>0&&picked<total;
  const stp=['Picken',cc?'Bereitstellen':'Packen und Versand','Fertig'],bar=`<div class="ffs">${stp.map((s,i)=>`<span class="${i+1<st_?'d':i+1===st_?'on':''}"><i>${i+1<st_?'✓':i+1}</i>${s}</span>`).join('<em></em>')}</div>`;
- const [sl,sc]=fwStat(o),hd=`<div class="fwh"><div><h2>Auftrag ${o.nr}</h2>${pill(sl.replace(/^./,c=>c.toUpperCase()),sc)}${o.ship&&o.ship.length?pill(o.ship.length===1?'1 Teillieferung':o.ship.length+' Teillieferungen'):''}</div></div>
+ const [sl,sc]=fwStat(o),hd=`<div class="fwh"><div><h2>Auftrag ${o.nr}</h2>${pill(sl.replace(/^./,c=>c.toUpperCase()),sc)}${o.ship&&(o.ship.length>1||o.teil)?pill(o.ship.length===1?'1 Teillieferung':o.ship.length+' Teillieferungen'):''}</div></div>
  <div class="fwi"><div><label>Kanal</label><b>${esc(kanname(o.kanal))}</b></div><div><label>${cc?'Abholung durch':'Lieferung an'}</label><b>${esc(o.name)}</b><small>${cc?esc(fname(o.cc)):esc(plz(o))+' '+esc(o.ort)}</small></div><div><label>Versand aus</label><b>${esc(fname(f))}</b></div><div><label>Eingang</label><b>${dt(o.ts)}</b></div></div>`;
  let body='';
- if(st_===1){const row=p=>{const a=art(p.art),n=Math.min(q[p.i]||0,p.menge),bst=ovk(o).pos[p.i].menge,done=n>=p.menge;return`<tr class="${done?'ok':n?'pt':''}"><td><div class="fwa">${thumb(a)}<span><b>${esc(a.bez)}</b><small>Nr. ${esc(a.nr)} · EAN ${esc((a.ean||{})[p.size]||'')}</small></span></div></td><td><b>${esc(p.size)}</b></td><td><span class="fwpl">${lagerplatz(a)}</span></td><td class="n"><b>${p.menge}</b>${bst!==p.menge?`<small>von ${bst}</small>`:''}</td><td class="n"><div class="fwq"><button data-a="ffQ" data-i="${p.i}" data-d="-1" ${n?'':'disabled'} aria-label="weniger">−</button><b>${n}</b><button data-a="ffQ" data-i="${p.i}" data-d="1" ${done?'disabled':''} aria-label="mehr">+</button></div></td><td class="n"><span class="fwd ${done?"fok":n?"fpt":""}" title="${done?'vollständig':n?'teilweise':'offen'}"></span></td></tr>`};
+ if(st_===1){const row=p=>{const a=art(p.art),n=Math.min(q[p.i]||0,p.menge),bst=ovk(o).pos[p.i].menge,done=n>=p.menge;return`<tr class="${done?'ok':n?'pt':''}"><td><div class="fwa">${thumb(a)}<span><b>${esc(a.bez)}</b><small>Nr. ${esc(a.nr)} · EAN ${esc((a.ean||{})[p.size]||'')}</small></span></div></td><td><b>${esc(p.size)}</b></td><td><span class="fwpl">${lagerplatz(a)}</span></td><td class="n"><b>${p.menge}</b>${bst!==p.menge?`<small>von ${bst}</small>`:''}</td><td class="n"><div class="fwq"><button data-a="ffQ" data-i="${p.i}" data-d="-1" ${n?'':'disabled'} aria-label="weniger">−</button><b>${n}</b><button data-a="ffQ" data-i="${p.i}" data-d="1" ${done?'disabled':''} aria-label="mehr">+</button></div></td><td class="n"><span class="fwck ${done?"ok":n?"pt":""}" title="${done?'vollständig':n?'teilweise':'offen'}">${done?'<svg viewBox="0 0 24 24"><path d="m6 12.5 4 4 8-9"/></svg>':n?n+'/'+p.menge:''}</span></td></tr>`};
   body=`<div class="fwscan"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M4 7V5a1 1 0 0 1 1-1h2M17 4h2a1 1 0 0 1 1 1v2M20 17v2a1 1 0 0 1-1 1h-2M7 20H5a1 1 0 0 1-1-1v-2M8 8v8M11 8v8M14 8v8M17 8v8"/></svg><input id="ffScan" autocomplete="off" placeholder="EAN scannen oder Mengen unten eintragen"><button class="g sm" data-a="ffAll">Alles gepickt</button></div>
   <div class="fwt"><table><thead><tr><th>Artikel</th><th>Größe</th><th>Platz</th><th class="n">Offen</th><th class="n">Gepickt</th><th></th></tr></thead><tbody>${open.map(row).join('')}</tbody></table></div>
-  <div class="fwp"><div class="ffp"><i style="width:${total?picked/total*100:0}%"></i></div><small><b>${picked}</b> von ${total} ${total===1?'Stück':'Stück'} gepickt</small></div>
+  
   ${partial&&!cc?`<div class="fwr"><div><b>Teillieferung</b><small>${total-picked} ${total-picked===1?'Stück fehlt':'Stück fehlen'}. Was passiert mit dem Rest?</small></div><div class="seg"><button class="${ui.ff.rest==='nach'?'on':''}" data-a="ffRest" data-k="nach">Nachliefern</button><button class="${ui.ff.rest==='storno'?'on':''}" data-a="ffRest" data-k="storno">Stornieren und erstatten</button></div></div>`:''}
   ${partial&&cc?`<div class="fwr"><div><b>Abholung braucht alle Artikel</b><small>Fehlende Ware per Umlagerung anfordern oder einen Klärfall melden.</small></div></div>`:''}
-  <div class="fwf"><button class="lk" data-a="klaer" data-id="${o.id}">Klärfall melden</button><button class="b" data-a="ffNext" ${picked&&(!partial||!cc)?'':'disabled'}>${!picked?'Noch nichts gepickt':partial?'Teillieferung ('+picked+'/'+total+')':cc?'Weiter':'Weiter'}</button></div>`}
+  <div class="fwf"><button class="lk" data-a="klaer" data-id="${o.id}">Klärfall melden</button><div class="fwfr"><span class="fwsum"><b>${picked}</b> von ${total} gepickt</span><button class="b" data-a="ffNext" ${picked&&(!partial||!cc)?'':'disabled'}>${!picked?'Noch nichts gepickt':partial?'Teillieferung ('+picked+'/'+total+')':'Weiter'}</button></div></div>`}
  else if(st_===2&&cc)body=`<p class="lead keep">Ware mit Abholschein ins Abholregal in <b>${esc(fname(f))}</b> legen. Der Kunde bekommt automatisch eine Nachricht.</p><div class="fwf"><span></span><button class="b" data-a="ffCC">Bereitstellen</button></div>`;
- else if(st_===2){const sq=Object.keys(q).length?q:Object.fromEntries(open.map(p=>[p.i,p.menge])),inPk=open.filter(p=>(sq[p.i]||0)>0).map(p=>({...p,n:Math.min(sq[p.i],p.menge)})),pk=inPk.reduce((t,p)=>t+p.n,0),rest=total-pk,cf=carrierFor(o),n=(o.ship||[]).length+1;
-  body=`<div class="fwpk"><div class="fwpkh"><b>${rest||n>1?'Paket '+n+(rest?' · Teillieferung':' · Restlieferung'):'Paket'}</b><small>${pk} ${pk===1?'Artikel':'Artikel'}</small></div>${inPk.map(p=>{const a=art(p.art);return`<div class="fwa">${thumb(a)}<span><b>${esc(a.bez)}</b><small>Gr. ${esc(p.size)} · ${p.n} Stk.</small></span></div>`}).join('')}</div>
-  ${rest?`<div class="fwr"><div><b>${rest} ${rest===1?'Stück bleibt':'Stück bleiben'} offen</b><small>${ui.ff.rest==='storno'?'Wird storniert, der Betrag wird dem Kunden erstattet.':'Bleibt als Rückstand unter „Zu picken“ und wird nachgeliefert.'}</small></div><div class="seg"><button class="${ui.ff.rest==='nach'?'on':''}" data-a="ffRest" data-k="nach">Nachliefern</button><button class="${ui.ff.rest==='storno'?'on':''}" data-a="ffRest" data-k="storno">Stornieren</button></div></div>`:''}
-  <div class="fg mt">${field('Versanddienst',`<select id="ffC" class="w100">${sopts(CARR,cf.c)}</select>${cf.r?`<small class="mut" style="display:block;margin-top:4px">Versandregel: ${esc(cf.r.name)}</small>`:''}`)}${field('Gewicht kg',`<input id="ffW" class="w100" type="number" step="0.1" value="${(pk*1.2).toFixed(1)}">`)}</div>
-  <p class="lead keep" style="margin-top:12px">${esc(o.name)}, ${esc(strasse(o))}, ${esc(plz(o))} ${esc(o.ort)}. Label, Rechnung und Lieferschein entstehen ${rest?'für diese Teillieferung':''} automatisch.</p>
-  <div class="fwf"><button class="lk" data-a="ffBack">Zurück zum Picken</button><button class="b" data-a="ffShip">Versenden</button></div>`}
- else{const nx=toPick(f).filter(x=>x.id!==o.id)[0],last=(o.ship||[])[o.ship.length-1],rest=oQty(o);body=`<div class="ffdone"><svg viewBox="0 0 24 24" width="34" height="34"><path d="m5 12 5 5 9-10"/></svg><b>${cc?'Abholbereit':rest?'Teillieferung versendet':'Versendet mit '+esc(o.carrier)}</b><span class="mut">${cc?'Kunde wurde benachrichtigt.':'Sendung '+esc(o.track)+(last?' · '+esc(last.re)+' und '+esc(last.ls):'')}${rest?`<br>${rest} ${rest===1?'Stück bleibt':'Stück bleiben'} als Rückstand offen.`:''}</span></div><div class="fwf">${o.track?`<button class="g" data-a="ffLabel">Label ansehen</button>`:'<span></span>'}${nx?`<button class="b" data-a="fulfil" data-id="${nx.id}">Nächster Auftrag (${nx.nr})</button>`:`<button class="b" data-a="close">Fertig</button>`}</div>`}
+ else if(st_===2){const sq=Object.keys(q).length?q:Object.fromEntries(open.map(p=>[p.i,p.menge])),inPk=open.filter(p=>(sq[p.i]||0)>0).map(p=>({...p,n:Math.min(sq[p.i],p.menge)})),pk=inPk.reduce((t,p)=>t+p.n,0),rest=total-pk,cf=carrierFor(o),n=(o.ship||[]).length+1,cs=ui.ff.c||cf.c,pr=o.prt||{};ui.ff.c=cs;
+  const CINF={DHL:['Paket','1 bis 2 Werktage','4,59 €'],DPD:['Classic','1 bis 2 Werktage','4,29 €'],UPS:['Standard','1 Werktag','6,90 €'],GLS:['BusinessParcel','1 bis 2 Werktage','4,19 €']};
+  body=`<div class="fw2"><div class="fwcol"><div class="fwsec"><div class="fwsh2"><b>${rest||n>1?'Paket '+n+(rest?' · Teillieferung':' · Restlieferung'):'Paketinhalt'}</b><small>${pk} ${pk===1?'Artikel':'Artikel'}</small></div>${inPk.map(p=>{const a=art(p.art);return`<div class="fwa fwrow">${thumb(a)}<span><b>${esc(a.bez)}</b><small>Gr. ${esc(p.size)} · Platz ${esc(lagerplatz(a))}</small></span><em>${p.n}×</em></div>`}).join('')}</div>
+  ${rest?`<div class="fwr" style="margin-top:12px"><div><b>${rest} ${rest===1?'Stück bleibt':'Stück bleiben'} offen</b><small>${ui.ff.rest==='storno'?'Wird storniert und erstattet.':'Wird nachgeliefert.'}</small></div><div class="seg"><button class="${ui.ff.rest==='nach'?'on':''}" data-a="ffRest" data-k="nach">Nachliefern</button><button class="${ui.ff.rest==='storno'?'on':''}" data-a="ffRest" data-k="storno">Stornieren</button></div></div>`:''}
+  <div class="fwsec mt"><div class="fwsh2"><b>Dokumente</b></div>
+   <div class="fwdoc"><span class="fwdi">${PRI}</span><span><b>Auftragsblatt</b><small>${pr.blatt?'gedruckt '+tm(pr.blatt):'noch nicht gedruckt'}</small></span><button class="g sm" data-a="prBlatt" data-id="${o.id}">${pr.blatt?'Erneut':'Drucken'}</button></div>
+   <div class="fwdoc"><span class="fwdi">${PRI}</span><span><b>Versandlabel</b><small>${prn().autoLabel?'wird beim Versenden gedruckt':'manuell drucken'}</small></span><span class="fwok">automatisch</span></div>
+   <div class="fwdoc"><span class="fwdi">${DOCI}</span><span><b>Lieferschein und Rechnung</b><small>${rest?'nur für diese Teillieferung':'werden beim Versenden erstellt'}</small></span><span class="fwok">automatisch</span></div></div></div>
+  <div class="fwcol"><div class="fwsec"><div class="fwsh2"><b>Versanddienst</b>${cf.r?`<small>Regel: ${esc(cf.r.name)}</small>`:''}</div><div class="fwcar">${CARR.map(c=>{const i=CINF[c]||['Paket','',''];return`<button class="${c===cs?'on':''}" data-a="ffCar" data-k="${c}"><b>${c}</b><span>${i[0]} · ${i[1]}</span><em>${i[2]}</em></button>`}).join('')}</div>
+   <div class="fwkg"><label>Gewicht</label><div class="fwq"><button data-a="ffKg" data-d="-0.1" aria-label="leichter">−</button><input id="ffW" type="number" step="0.1" min="0.1" value="${ui.ff.kg||(pk*1.2).toFixed(1)}"><button data-a="ffKg" data-d="0.1" aria-label="schwerer">+</button></div><span class="mut">kg</span></div></div>
+   <div class="fwsec mt"><div class="fwsh2"><b>Empfänger</b></div><div class="fwadr"><b>${esc(o.name)}</b><span>${esc(strasse(o))}</span><span>${esc(plz(o))} ${esc(o.ort)}, Deutschland</span></div></div></div></div>
+  <input type="hidden" id="ffC" value="${esc(cs)}">
+  <div class="fwf"><button class="lk" data-a="ffBack">Zurück zum Picken</button><button class="b" data-a="ffShip">${PRI}Versenden und Label drucken</button></div>`}
+ else{const nx=toPick(f).filter(x=>x.id!==o.id)[0],last=(o.ship||[])[o.ship.length-1],rest=oQty(o);
+  if(cc)body=`<div class="ffdone"><svg viewBox="0 0 24 24" width="34" height="34"><path d="m5 12 5 5 9-10"/></svg><b>Abholbereit</b><span class="mut">Kunde wurde benachrichtigt.</span></div><div class="fwf"><span></span>${nx?`<button class="b" data-a="fulfil" data-id="${nx.id}">Nächster Auftrag (${nx.nr})</button>`:`<button class="b" data-a="close">Fertig</button>`}</div>`;
+  else body=`<div class="fw3"><div class="fw3l"><div class="fw3lp"><div class="pvs">${docLabel(o,last)}</div></div><button class="g sm" data-a="prLabel" data-id="${o.id}">${PRI}Label erneut drucken</button></div>
+  <div class="fw3r"><div class="fw3ok"><span><svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg></span><div><b>${rest?'Teillieferung versendet':'Versendet'}</b><small>Label an ${esc(prn().label.split(' (')[0])} gesendet</small></div></div>
+   <dl class="fw3d"><dt>Sendung</dt><dd><b>${esc(o.track)}</b> <button class="ico" data-a="cpTxt" data-t="${esc(o.track)}" title="Kopieren">${SVG(CPY,14)}</button></dd><dt>Versanddienst</dt><dd>${esc(o.carrier)} · ${esc(String(o.kg).replace('.',','))} kg</dd>${last?`<dt>Belege</dt><dd><button class="lk" data-a="belOpen" data-nr="${esc(last.re)}">Rechnung ${esc(last.re.slice(-4))}</button> · <button class="lk" data-a="belOpen" data-nr="${esc(last.ls)}">Lieferschein ${esc(last.ls.slice(-4))}</button></dd>`:''}<dt>Kunde</dt><dd>Versandbestätigung per E-Mail</dd>${rest?`<dt>Offen</dt><dd><span class="fwst">${rest} Stk. ${o.restMode==='storno'?'storniert':'Rückstand'}</span></dd>`:''}</dl></div></div>
+  <div class="fwf"><button class="lk" data-a="close">Schließen</button>${nx?`<button class="b" data-a="fulfil" data-id="${nx.id}">Nächster Auftrag (${nx.nr})</button>`:`<button class="b" data-a="close">Fertig</button>`}</div>`}
  modal(hd+bar+body);$('#box').classList.add('fw');if(st_===1&&ui.ff.scanF){const s=$('#ffScan');s&&s.focus()}}
 A.ffQ=d=>{const o=G('auftr',ui.ff.id),p=oPos(o).find(x=>x.i===+d.i);ui.ff.q[d.i]=Math.max(0,Math.min(p.menge,(ui.ff.q[d.i]||0)+ +d.d));ui.ff.scanF=0;ffRender();return false};
 A.ffAll=()=>{oPos(G('auftr',ui.ff.id)).forEach(p=>ui.ff.q[p.i]=p.menge);ffRender();return false};
@@ -2205,7 +2313,7 @@ A.ffBack=()=>{ui.ff.step=1;ffRender();return false};
 A.ffTick=A.ffAll;
 A.ffNext=()=>{const o=G('auftr',ui.ff.id),open=oPos(o),q={};open.forEach(p=>{const n=Math.min(ui.ff.q[p.i]||0,p.menge);if(n)q[p.i]=n});ui.ff.q=q;o.pickQ=q;o.restMode=ui.ff.rest;
  const pk=Object.values(q).reduce((t,x)=>t+x,0);if(o.status==='neu'){o.status='kommissioniert';o.ev.push([Date.now(),(pk<oQty(o)?'Teilweise gepickt ('+pk+' von '+oQty(o)+' Stk.)':'Gepickt')+' in '+fname(ofil(o))])}ui.ff.step=2;save();ffRender();return false};
-A.ffShip=()=>{const o=G('auftr',ui.ff.id);o.restMode=ui.ff.rest;shipOrder(o,$('#ffC').value,$('#ffW').value,Object.keys(ui.ff.q).length?ui.ff.q:null);ui.ff.step=3;save();ffRender();return false};
+A.ffShip=()=>{const o=G('auftr',ui.ff.id);o.restMode=ui.ff.rest;const kg=($('#ffW')||{}).value||ui.ff.kg||'1.2';shipOrder(o,ui.ff.c||$('#ffC').value,kg,Object.keys(ui.ff.q).length?ui.ff.q:null);if(prn().autoLabel){o.prt=o.prt||{};o.prt.label=Date.now()}ui.ff.step=3;save();ffRender();return false};
 document.addEventListener('keydown',e=>{if(e.target.id!=='ffScan'||e.key!=='Enter')return;e.preventDefault();const c=e.target.value.trim();if(!c)return;const o=G('auftr',ui.ff.id),p=oPos(o).find(p=>{const a=art(p.art);return((a.ean||{})[p.size]===c||a.nr===c)&&(ui.ff.q[p.i]||0)<p.menge})||null;
  if(!p){const any=oPos(o).some(p=>(art(p.art).ean||{})[p.size]===c);toast(any?'Dieser Artikel ist schon vollständig gepickt.':'Dieser Artikel gehört nicht zu Auftrag '+o.nr+'.');e.target.value='';return}
  ui.ff.q[p.i]=(ui.ff.q[p.i]||0)+1;ui.ff.scanF=1;ffRender()});
@@ -2223,6 +2331,55 @@ oDetail2=function(o,v){const bl=D.belege.filter(b=>b.ref===o.id),adr=`${o.name},
  <div class="ma">${act?`<button class="b sm" data-a="${o.status==='bereitgestellt'?'ccDone':'fulfil'}" data-id="${o.id}">${act}</button>`:''}${bl.map(b=>`<button class="lk" data-a="belOpen" data-nr="${b.nr}">${esc(b.typ)} ${esc(b.nr.slice(-4))}</button>`).join('')}${(['versendet','zugestellt'].includes(o.status)||o.teil)&&o.kanal!=='B2B'?`<button class="lk" data-a="rmaNew" data-id="${o.id}">Retoure</button>`:''}</div></div>`};
 /* Liste: Rückstand sichtbar machen */
 const _auftrP=P.auftr;P.auftr=()=>{let h=_auftrP();D.auftr.filter(o=>o.teil&&o.status!=='versendet'&&o.status!=='zugestellt').forEach(o=>{h=h.replace(`<td><b>${o.nr}</b></td>`,`<td><b>${o.nr}</b> <span class="fwtag" title="Teilweise versendet, Rest offen">Rückstand</span></td>`)});return h};
+
+A.ffCar=d=>{ui.ff.kg=($('#ffW')||{}).value;ui.ff.c=d.k;ffRender();return false};
+A.ffKg=d=>{const i=$('#ffW');ui.ff.kg=Math.max(.1,Math.round((+i.value+ +d.d)*10)/10).toFixed(1);i.value=ui.ff.kg;return false};
+
+/* ---------- Drucken: Auftragsblatt, Versandlabel, Belege. Vorschau mit Druckerwahl ---------- */
+const C128=['212222','222122','222221','121223','121322','131222','122213','122312','132212','221213','221312','231212','112232','122132','122231','113222','123122','123221','223211','221132','221231','213212','223112','312131','311222','321122','321221','312212','322112','322211','212123','212321','232121','111323','131123','131321','112313','132113','132311','211313','231113','231311','112133','112331','132131','113123','113321','133121','313121','211331','231131','213113','213311','213131','311123','311321','331121','312113','312311','332111','314111','221411','431111','111224','111422','121124','121421','141122','141221','112214','112412','122114','122411','142112','142211','241211','221114','413111','241112','134111','111242','121142','121241','114212','124112','124211','411212','421112','421211','212141','214121','412121','111143','111341','131141','114113','114311','411113','411311','113141','114131','311141','411131','211412','211214','211232'];
+function bc128(txt,h=50,mod=1.6){const s=String(txt),codes=[104,...[...s].map(c=>Math.max(0,Math.min(94,c.charCodeAt(0)-32)))];let sum=104;codes.slice(1).forEach((c,i)=>sum+=(i+1)*c);codes.push(sum%103);
+ const pat=codes.map(c=>C128[c]).join('')+'2331112';let x=10*mod,r='';[...pat].forEach((w,i)=>{const ww=+w*mod;if(i%2===0)r+=`<rect x="${x.toFixed(2)}" y="0" width="${ww.toFixed(2)}" height="${h}"/>`;x+=ww});
+ return`<svg class="bc" viewBox="0 0 ${(x+10*mod).toFixed(1)} ${h}" preserveAspectRatio="none" style="width:100%;height:${h}px;display:block" aria-label="Barcode ${esc(s)}">${r}</svg>`}
+const D_PRN_DEF={blatt:'Büro A4 · HP LaserJet',label:'Packplatz 1 · Zebra ZD421 (100 × 150 mm)',autoLabel:true,autoBlatt:false};
+const prn=()=>Object.assign({},D_PRN_DEF,D.prn||{});
+const PRN_A4=['Büro A4 · HP LaserJet','Lager A4 · Brother HL','Kasse A4 · Epson'],PRN_LBL=['Packplatz 1 · Zebra ZD421 (100 × 150 mm)','Packplatz 2 · Zebra ZD421 (100 × 150 mm)','Lager · Brother QL (62 mm)'];
+/* Dokumente */
+function docBlatt(o){const v=ovk(o),f=ofil(o),pos=oPos(o).length?oPos(o):v.pos.map((p,i)=>({...p,i})),sorted=pos.slice().sort((a,b)=>String(lagerplatz(art(a.art))).localeCompare(String(lagerplatz(art(b.art))),'de',{numeric:true})),cf=o.carrier||carrierFor(o).c,n=pos.reduce((t,p)=>t+p.menge,0);
+ return`<div class="pd pd-a4"><div class="pdh"><div><div class="pdf">${esc(FIRMA.name)}</div><div class="pdt">Auftragsblatt</div><div class="pds">${o.teil?'Restlieferung · ':''}${n} ${n===1?'Artikel':'Artikel'} · ${sorted.length} ${sorted.length===1?'Position':'Positionen'}</div></div><div class="pdbc"><div class="pdnr">${o.nr}</div>${bc128(String(o.nr),46,1.7)}</div></div>
+ <div class="pdg"><div><label>Datum</label><b>${dd(o.ts)}</b></div><div><label>Kanal</label><b>${esc(kanname(o.kanal))}</b></div><div><label>Versand aus</label><b>${esc(fname(f))}</b></div><div><label>${o.cc?'Abholung':'Versanddienst'}</label><b>${o.cc?esc(fname(o.cc)):esc(cf)}</b></div><div><label>Zahlung</label><b>bezahlt</b></div><div><label>Gedruckt</label><b>${dt(Date.now())}</b></div></div>
+ <div class="pdadr"><div><label>${o.cc?'Abholung durch':'Lieferadresse'}</label><b>${esc(o.name)}</b>${o.cc?'':`<br>${esc(strasse(o))}<br>${esc(plz(o))} ${esc(o.ort)}<br>Deutschland`}</div><div><label>Absender</label>${esc(FIRMA.name)}<br>${esc(FIRMA.str)}<br>${esc(FIRMA.plz)} ${esc(FIRMA.ort)}</div></div>
+ <table class="pdtb"><thead><tr><th style="width:15%">Lagerplatz</th><th>Artikel</th><th style="width:9%">Größe</th><th style="width:20%">EAN</th><th class="n" style="width:8%">Menge</th><th class="n" style="width:9%">Gepickt</th></tr></thead><tbody>${sorted.map(p=>{const a=art(p.art);return`<tr><td><b class="pdpl">${esc(lagerplatz(a))}</b></td><td><b>${esc(a.bez)}</b><br><span class="pdm">Art.-Nr. ${esc(a.nr)}</span></td><td><b>${esc(p.size)}</b></td><td class="pdm">${esc((a.ean||{})[p.size]||'')}</td><td class="n"><b style="font-size:15px">${p.menge}</b></td><td class="n"><span class="pdcb"></span></td></tr>`}).join('')}</tbody></table>
+ <div class="pdsig"><div><span></span>Gepickt von</div><div><span></span>Gepackt von</div><div><span></span>Datum, Uhrzeit</div></div>
+ <div class="pdft">${esc(FIRMA.name)} · ${esc(FIRMA.str)} · ${esc(FIRMA.plz)} ${esc(FIRMA.ort)} · Auftrag ${o.nr}</div></div>`}
+function docLabel(o,s){s=s||(o.ship||[])[o.ship.length-1]||{carrier:o.carrier||carrierFor(o).c,track:o.track||'',kg:o.kg||'1.2',n:1,ts:Date.now()};const zip=plz(o),tr=s.track||'—';
+ return`<div class="pd pd-lbl"><div class="lbh"><b>${esc(s.carrier)}</b><span>Paket · ${esc(String(s.kg||'1.2').replace('.',','))} kg</span></div>
+ <div class="lbs"><small>Absender</small>${esc(FIRMA.name)}, ${esc(FIRMA.str)}, ${esc(FIRMA.plz)} ${esc(FIRMA.ort)}</div>
+ <div class="lbr"><small>Empfänger</small><b>${esc(o.name)}</b><br>${esc(strasse(o))}<br><b style="font-size:19px">${esc(zip)} ${esc(o.ort)}</b><br>Deutschland</div>
+ <div class="lbz"><div><small>Leitcode</small><b>${esc(zip)}.${String(o.nr).slice(-3)}.${String(zip).slice(0,2)}</b></div><div><small>Datum</small><b>${dd(s.ts||Date.now())}</b></div><div><small>Paket</small><b>${s.n||1}${o.ship&&o.ship.length>1?' / '+o.ship.length:''}</b></div></div>
+ ${bc128(zip+String(o.nr).padStart(6,'0'),40,1.4)}
+ <div class="lbt"><small>Sendungsnummer</small>${bc128(tr.replace(/\s/g,''),78,1.25)}<div class="lbtn">${esc(tr)}</div></div>
+ <div class="lbf"><span>Ref. Auftrag ${o.nr}</span><span>${esc(fname(ofil(o)))}</span></div></div>`}
+/* Vorschau und Druck */
+let PRT=null;
+function printPrev(title,pages,kind,after){PRT={pages,kind,after};const p=prn(),a4=kind==='a4',dr=a4?p.blatt:p.label,list=a4?PRN_A4:PRN_LBL;
+ modal(`<div class="pvh"><h2>${esc(title)}</h2><span class="mut">${pages.length>1?pages.length+' Seiten':a4?'A4':'100 × 150 mm'}</span></div>
+ <div class="pvz ${a4?'a4':'lbl'}">${pages.map(h=>`<div class="pvp"><div class="pvs">${h}</div></div>`).join('')}</div>
+ <div class="pvf"><div class="pvd"><svg viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 18H4a1 1 0 0 1-1-1v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6a1 1 0 0 1-1 1h-2"/><path d="M6 14h12v7H6z"/></svg><select id="prnSel" aria-label="Drucker">${sopts(list,dr)}</select></div><div class="row" style="gap:8px"><button class="g" data-a="close">Abbrechen</button><button class="b" data-a="prnGo">Drucken</button></div></div>`);$('#box').classList.add('pvbox')}
+A.prnGo=()=>{if(!PRT)return;const dr=($('#prnSel')||{}).value,a4=PRT.kind==='a4';D.prn=Object.assign(prn(),a4?{blatt:dr}:{label:dr});
+ let el=$('#prt');if(!el){el=document.createElement('div');el.id='prt';document.body.appendChild(el)}el.className=a4?'a4':'lbl';el.innerHTML=PRT.pages.join('');
+ let st=$('#prtPage');if(!st){st=document.createElement('style');st.id='prtPage';document.head.appendChild(st)}st.textContent=`@page{size:${a4?'A4':'100mm 150mm'};margin:0}`;
+ const after=PRT.after;PRT=null;closeModal();try{window.print()}catch(e){}toast('An '+dr.split(' (')[0]+' gesendet');if(after)after();save();render();return false};
+/* Aktionen */
+const markP=(o,k)=>{o.prt=o.prt||{};o.prt[k]=Date.now();o.ev.push([Date.now(),(k==='blatt'?'Auftragsblatt':'Versandlabel')+' gedruckt'])};
+A.prBlatt=d=>{const o=G('auftr',d.id||ui.ff&&ui.ff.id),back=ui.ff&&ui.ff.id===o.id&&$('#box.fw');printPrev('Auftragsblatt '+o.nr,[docBlatt(o)],'a4',()=>{markP(o,'blatt');if(back)setTimeout(ffRender,0)});return false};
+A.prLabel=d=>{const o=G('auftr',d.id||ui.ff&&ui.ff.id),back=ui.ff&&ui.ff.id===o.id&&$('#box.fw');printPrev('Versandlabel '+o.nr,[docLabel(o)],'lbl',()=>{markP(o,'label');if(back)setTimeout(ffRender,0)});return false};
+A.ffLabel=()=>A.prLabel({id:ui.ff.id});A.oLbl=d=>A.prLabel(d);A.lastLabel=()=>A.prLabel({id:ui.lastShip});
+A.prBlattSel=()=>{const ids=Object.keys(ui.osel||{}).filter(k=>ui.osel[k]&&G('auftr',k).id);if(!ids.length)return toast('Bitte Aufträge auswählen.'),false;const os=ids.map(id=>G('auftr',id));printPrev(pl(os.length,'Auftragsblatt','Auftragsblätter'),os.map(docBlatt),'a4',()=>os.forEach(o=>markP(o,'blatt')));return false};
+/* Belege drucken */
+const _belOpen=A.belOpen;A.belOpen=d=>{const r=_belOpen(d);const row=document.querySelector('#modc .row:last-child')||document.querySelector('#modc');if(row&&!$('#belPr'))row.insertAdjacentHTML('afterbegin',`<button class="g" id="belPr" data-a="belPrint" data-nr="${esc(d.nr)}">Drucken</button>`);return r};
+A.belPrint=d=>{const p=document.querySelector('#modc .paper');if(!p)return false;const h=`<div class="pd pd-a4 pdbel">${p.innerHTML}</div>`,b=belBy(d.nr);printPrev(b.typ+' '+b.nr,[h],'a4');return false};
+/* Detailzeile und Sammelaktion */
+const _od3=oDetail2;oDetail2=function(o,v){let h=_od3(o,v);const pr=o.prt||{},btn=`<button class="lk" data-a="prBlatt" data-id="${o.id}">Auftragsblatt${pr.blatt?' ✓':''}</button>${o.track?`<button class="lk" data-a="prLabel" data-id="${o.id}">Label${pr.label?' ✓':''}</button>`:''}`;return h.replace('<div class="ma">','<div class="ma">'+btn)};
 
 /* ---------- Feinschliff nach Experten-Durchgang: Kasse, Wareneingang ---------- */
 /* Kasse: Rabatt in Euro, Preis je Position ändern, Bon parken */
@@ -2371,7 +2528,7 @@ function chrome(){const pg=PG[ui.page],T=tasks(),un=(D.notes||[]).filter(n=>!n.r
  <div style="margin-top:auto;padding:16px 4px 4px;border-top:1px solid var(--line)"><small class="mut" style="font-weight:600;padding:0 8px">Bereich wechseln</small><div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px">${NAV.filter(g=>allowed(g.id)&&g.id!==G_.id).map(g=>ico(g)).join('')}</div></div>
 `;
  $('#topbar').innerHTML=`${home?`<a class="brand" href="#home" style="text-decoration:none;color:inherit;margin:0 12px 0 0"><div class="sbrand">${SLOGO(24)}<small>Warenwirtschaft</small></div></a>`:'<button class="g sm menu" data-a="menu" aria-label="Menü öffnen">Menü</button>'}<button class="srch" data-a="pal"><svg viewBox="0 0 24 24" width="17" height="17" style="stroke:currentColor;fill:none;stroke-width:2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span>Artikel, Aufträge, Belege suchen oder KI fragen …</span><kbd>Strg K</kbd></button>
- <div class="tb-r">${(()=>{const n=overdue().length;return n?`<button class="tbod" data-a="odAll" title="Alle überfälligen Vorgänge"><span class="odi"></span><b>${n}</b> überfällig</button>`:""})()}<button class="live${ui.online?'':' off'}" data-a="net" title="Verbindung simulieren">${ui.online?(ui.live?'Live':'Online'):'Offline'}</button><button class="tbtn" ${go('start')}><span class="cnt">${T.length}</span><span class="lbl">offene Aufgaben</span></button>
+ <div class="tb-r"><div class="tbst">${(()=>{const n=overdue().length;return n?`<button class="tbs od" data-a="odAll" title="Alle überfälligen Vorgänge"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5l3 2"/></svg><span class="lbl2">Überfällig</span><em>${n}</em></button>`:""})()}<button class="tbs" ${go('start')} title="Offene Aufgaben"><svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><path d="m3.5 6 1.2 1.2L7 5M3.5 12l1.2 1.2L7 11M3.5 18l1.2 1.2L7 17"/></svg><span class="lbl2">Aufgaben</span><em>${T.length}</em></button><button class="tbs lv${ui.online?'':' off'}" data-a="net" title="${ui.online?'Daten werden live aktualisiert':'Offline'}. Klicken, um die Verbindung zu simulieren"><i></i><span class="lbl2">${ui.online?(ui.live?'Live':'Online'):'Offline'}</span></button></div>
  <div style="position:relative"><button class="tbtn" data-a="bell" aria-label="Benachrichtigungen"><svg viewBox="0 0 24 24"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg>${un?'<span class="dot"></span>':''}</button><div class="notes" id="notes" hidden>${(D.notes||[]).slice().reverse().slice(0,12).map(n=>`<a href="#${n.p}">${esc(n.t)}<small>${dt(n.ts)}</small></a>`).join('')||'<p class="mut" style="padding:10px;margin:0">Keine Benachrichtigungen.</p>'}</div></div>
  <select data-k="fil" data-full="1" aria-label="Aktive Filiale">${opts(D.filialen,ui.fil)}</select>
  <button class="acct" data-a="acct"><i>${esc(u.name.split(/\s|\(/).filter(Boolean).map(x=>x[0]).join('').slice(0,2).toUpperCase())}</i><div><b>${esc(u.name)}</b><small>${esc(u.rolle)}</small></div></button></div>`;
