@@ -624,6 +624,15 @@ tr.sel td{background:var(--acs)}
 .vsc1{display:flex;flex-direction:column;align-items:center;gap:2px;width:52px}.vsc1 small{font-size:11px;font-weight:600;color:var(--mut)}.vsc1 input{width:52px;height:32px;text-align:center;padding:0 2px;font-variant-numeric:tabular-nums;font-weight:600}
 .vsc1.off i{display:flex;align-items:center;justify-content:center;width:52px;height:32px;border:1px dashed var(--line);border-radius:5px;color:var(--line);font-style:normal}
 .vsc1 input{-moz-appearance:textfield}.vsc1 input::-webkit-inner-spin-button,.vsc1 input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.grord .so{border-color:#d39a12}.grso{color:#a15c00!important;font-weight:600;font-style:normal}.grkn{margin:12px 0 0;font-size:13px}
+.dkey{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-top:14px;padding-top:14px;border-top:1px dashed var(--line)}.dkey label{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:600;color:var(--mut)}.dkey input{width:110px}.dkey small{flex:1 1 260px;padding-bottom:8px}
+.qh{position:relative;display:inline-flex;vertical-align:middle;margin-left:8px;cursor:help;outline:0}
+.qh i{width:18px;height:18px;border-radius:50%;border:1px solid var(--line);display:inline-flex;align-items:center;justify-content:center;font-style:normal;font-size:11px;font-weight:700;color:var(--mut);background:var(--panel);line-height:1}
+.qh:hover i,.qh:focus i{border-color:var(--ac);color:var(--ac)}
+.qhp{display:none;position:absolute;top:calc(100% + 6px);left:-8px;width:340px;max-width:70vw;z-index:60;background:var(--panel);border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 24px rgba(16,24,40,.12);padding:10px 14px;font-size:13px;font-weight:400;line-height:1.5;color:var(--ink);text-transform:none;letter-spacing:0;white-space:normal;text-align:left}
+.qhp::before{content:"";position:absolute;left:0;right:0;top:-8px;height:8px}
+.qhp p{margin:0}.qhp p+p{margin-top:8px}
+.qh:hover .qhp,.qh:focus-within .qhp{display:block}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head><body>
 <div class="banner" id="banner" hidden></div>
 <div class="app"><nav class="side" id="nav" aria-label="Hauptmenü"></nav><div class="col"><div class="topbar" id="topbar"></div><main id="main"><p class="mut">Warenwirtschaft wird geladen …</p></main></div></div>
@@ -1391,7 +1400,7 @@ P.neu=()=>{const dr=ui.draft;if(dr.art&&dr.art!==dr._a&&art(dr.art).lief)dr.lief
  return head('Neue Bestellung','Vororder für die kommende Saison oder Nachorder für laufende Ware.')+
  `<div class="row mb">${field('Lieferant',`<select data-k="draft.lief" data-full="1">${opts(D.lieferanten,dr.lief)}</select>`)}${field('Typ',`<select data-k="draft.typ">${sopts(['Nachorder','Vororder'],dr.typ)}</select>`)}${field('Lieferung an',`<select data-k="draft.fil">${opts(D.filialen,dr.fil)}</select>`)}${field('Liefertermin',`<input type="date" data-k="draft.termin" value="${esc(dr.termin||iso(Date.now()+(L.lz||14)*DAY))}">`)}</div>
  <div class="card">${artPick('draft.art',dr.art,'Artikel (Lieferant wird übernommen)')}
- ${a.id?`<div class="row mt">${sizes(a).map(s=>field('Gr. '+s+' ('+sizeSum(a.id,s)+' da)',`<input class="q" id="dq_${esc(s)}" type="number" min="0" inputmode="numeric" placeholder="0">`)).join('')}<button class="g" data-a="dAdd">Hinzufügen</button></div>`:'<p class="mut">Dieser Lieferant hat noch keine Artikel.</p>'}</div>
+ ${a.id?`<div class="row mt">${sizes(a).map(s=>field('Gr. '+s+' ('+sizeSum(a.id,s)+' da)',`<input class="q" id="dq_${esc(s)}" type="number" min="0" inputmode="numeric" placeholder="0">`)).join('')}<button class="g" data-a="dAdd">Hinzufügen</button></div>${dKeyRow(a)}`:'<p class="mut">Dieser Lieferant hat noch keine Artikel.</p>'}</div>
  <h2>Positionen</h2>${dr.pos.length?`<table><thead><tr><th>Artikel</th><th>Größe</th><th class="n">Menge</th><th class="n">EK</th><th></th></tr></thead><tbody>${dr.pos.map((p,i)=>`<tr><td>${esc(art(p.art).bez)}</td><td>${esc(p.size)}</td><td class="n">${p.menge}</td><td class="n">${eur(p.menge*art(p.art).ek)}</td><td class="n"><button class="x" data-a="dDel" data-i="${i}" aria-label="Entfernen">${XI}</button></td></tr>`).join('')}</tbody><tfoot><tr><td colspan="3">netto, abzüglich ${L.rabatt} % Rabatt: ${eur(w*(1-L.rabatt/100))}</td><td class="n">${eur(w)}</td><td></td></tr></tfoot></table>
  ${w<L.mbw?`<p class="neg">Mindestbestellwert ${eur(L.mbw)} nicht erreicht.</p>`:''}<div class="row mt"><button class="b" data-a="dSave">${esc(dr.typ)} an ${esc(L.name)} senden</button><button class="g" data-a="dClear">Verwerfen</button></div>`:empty('Noch keine Positionen.')}`};
 A.dAdd=()=>{const a=art(ui.draft.art);let n=0;sizes(a).forEach(s=>{const m=+(document.getElementById('dq_'+s)||{}).value;if(m>0){const p=ui.draft.pos.find(x=>x.art===a.id&&x.size===s);p?p.menge+=m:ui.draft.pos.push({art:a.id,size:s,menge:m});n++}});if(!n)return toast('Bitte Mengen eingeben.'),false};
@@ -2736,7 +2745,7 @@ A.grHalb=(d,b)=>{ui.ghalb=b.checked};
 A.grConv=()=>{ui.gconv=!ui.gconv};
 const ev=dl=>dl<-.04?['zu wenig','r']:dl>.04?['zu viel','y']:['passt','o'];
 const zHead=(d,extra)=>`<thead><tr><th></th>${d.Z.map(s=>`<th class="n${d.core.has(s)?' grkh':''}">${esc(s)}${d.core.has(s)?'<i>Kern</i>':''}</th>`).join('')}${extra||''}</tr></thead>`;
-function grKurve(d){const mx=Math.max(...d.curve,...d.bshare,.01),N=+(ui.grN||60),rec=lrem(N,d.curve);
+function grKurve(d){const mx=Math.max(...d.curve,...d.bshare,.01);
  const chart=`<div class="grch">${d.Z.map((s,i)=>`<div class="grc${d.core.has(s)?' core':''}"><div class="grbars"><i class="gv" style="height:${d.curve[i]/mx*100}%" title="Verkauf ${Math.round(d.curve[i]*100)} %"></i><i class="gbs" style="height:${d.bshare[i]/mx*100}%" title="Bestand ${Math.round(d.bshare[i]*100)} %"></i></div><b>${esc(s)}</b></div>`).join('')}</div><div class="grleg"><span><i class="gv"></i>Anteil Verkauf</span><span><i class="gbs"></i>Anteil Bestand</span><span><i class="gk"></i>Kerngröße</span></div>`;
  const row=(l,f,cls,sum)=>`<tr class="${cls||''}"><td><b>${l}</b></td>${d.Z.map((s,i)=>f(s,i)).join('')}<td class="n grsum">${sum??''}</td></tr>`;
  const tbl=`<section class="card mt"><div class="ch"><h2>Bestand und Verkauf je Größe</h2><small class="mut">${esc(d.lab)} · letzte ${+ui.per||30} Tage${d.F?' · '+esc(fname(d.F)):''}</small></div><div class="scrollx"><table class="dense grzt">${zHead(d,'<th class="n grsum">Summe</th>')}<tbody>
@@ -2748,11 +2757,14 @@ function grKurve(d){const mx=Math.max(...d.curve,...d.bshare,.01),N=+(ui.grN||60
  ${row('Bewertung',(s,i)=>{const[t,c]=ev(d.bshare[i]-d.curve[i]);return`<td class="n"><span class="grev ${c}" title="Bestand ${Math.round(d.bshare[i]*100)} % gegen Verkauf ${Math.round(d.curve[i]*100)} %">${t}</span></td>`},'')}
  </tbody></table></div><small class="mut grnote">Bewertung: Anteil am Bestand gegen Anteil am Verkauf. „zu wenig“ heißt, die Größe verkauft sich stärker, als sie im Bestand vertreten ist.</small></section>`;
  const canSave=d.r;
- const ord=`<section class="card mt"><div class="ch"><h2>Order-Empfehlung</h2><div class="row" style="gap:8px;align-items:center"><span class="mut">Ordermenge</span><input type="number" min="1" id="grN" data-k="grN" data-live="1" value="${N}" style="width:90px"><span class="mut">${d.unit} je Modell</span></div></div>
- <div class="grord">${d.Z.map((s,i)=>`<div class="${d.core.has(s)?'core':''}"><small>${esc(s)}</small><b>${rec[i]}</b><em>${Math.round(d.curve[i]*100)} %</em></div>`).join('')}</div>
- <div class="row mt" style="justify-content:space-between;align-items:center"><small class="mut">Verteilung nach Verkaufskurve der letzten ${+ui.per||30} Tage${d.F?' in '+esc(fname(d.F)):''}. ${canSave?(d.r.kurve?'Gespeicherter Größenschlüssel für '+esc(d.r.name)+': '+esc(d.r.kurveTs?dd(d.r.kurveTs):''):'Für '+esc(d.r.name)+' ist noch kein Größenschlüssel gespeichert.'):'Zum Speichern als Größenschlüssel oben genau ein Größenraster wählen.'}</small>${canSave?'<button class="g" data-a="grSave">Als Größenschlüssel speichern</button>':''}</div></section>`;
+ const so=d.Z.map((s,i)=>d.bst[i]===0&&d.sold[i]>0);
+ const ord=!canSave?`<section class="card mt"><div class="ch"><h2>Größenschlüssel</h2></div><p class="lead keep" style="margin:0 0 10px">Ein Größenschlüssel gilt für ein Größenraster. Wähle eins, um den Schlüssel aus diesen Verkäufen zu speichern.</p><div class="grrs" style="margin:0">${d.mem.map(r=>`<button class="grr" data-a="grOne" data-id="${r.id}">${esc(r.name)}</button>`).join('')}</div></section>`
+ :`<section class="card mt"><div class="ch"><div><h2>Größenschlüssel ${esc(d.r.name)}</h2><small class="mut">Anteil je Größe an den Verkäufen der letzten ${+ui.per||30} Tage${d.F?' in '+esc(fname(d.F)):''}</small></div><button class="b" data-a="grSave">Als Größenschlüssel speichern</button></div>
+ <div class="grord">${d.Z.map((s,i)=>`<div class="${d.core.has(s)?'core':''}${so[i]?' so':''}"><small>${esc(s)}</small><b>${Math.round(d.curve[i]*100)} %</b>${so[i]?'<em class="grso">ausverkauft</em>':'<em>&nbsp;</em>'}</div>`).join('')}</div>
+ <p class="lead keep grkn">${d.r.kurve?'Gespeichert ist der Schlüssel vom '+esc(d.r.kurveTs?dd(d.r.kurveTs):'')+'. ':'Für dieses Raster ist noch kein Schlüssel gespeichert. '}Beim Bestellen verteilt „Nach Größenschlüssel verteilen“ eine Gesamtmenge danach auf die Größen.${so.some(Boolean)?' Größen mit „ausverkauft“ hatten zuletzt keinen Bestand, ihre Nachfrage war vermutlich höher als hier sichtbar.':''} Für Vororders einen langen Zeitraum wählen, etwa 60 Tage.</p></section>`;
  return`<section class="card mt"><div class="ch"><h2>Größenkurve</h2><small class="mut">${esc(d.lab)}</small></div>${chart}</section>`+tbl+ord}
-A.grSave=()=>{const m=grData().mem,r=m.length===1?m[0]:null;if(!r)return false;const d=grData(),pseudo={raster:r.id},cnt={};r.sizes.forEach(s=>{const T=nzOf(pseudo,s);cnt[T]=(cnt[T]||0)+1});r.kurve={};r.sizes.forEach(s=>{const T=nzOf(pseudo,s),i=d.Z.indexOf(T);r.kurve[s]=i<0?0:Math.round(d.curve[i]/cnt[T]*1000)/1000});r.kurveTs=Date.now();toast('Größenschlüssel für '+r.name+' gespeichert')};
+A.grOne=d=>{ui.grSel=[d.id]};
+A.grSave=()=>{const m=grData().mem,r=m.length===1?m[0]:null;if(!r)return false;const d=grData(),pseudo={raster:r.id},cnt={};r.sizes.forEach(s=>{const T=nzOf(pseudo,s);cnt[T]=(cnt[T]||0)+1});r.kurve={};r.sizes.forEach(s=>{const T=nzOf(pseudo,s),i=d.Z.indexOf(T);r.kurve[s]=i<0?0:Math.round(d.curve[i]/cnt[T]*1000)/1000});r.kurveTs=Date.now();toast('Größenschlüssel für '+r.name+' gespeichert. Er wird beim Bestellen genutzt.')};
 function grArt(d){const M=ui.grM||'b',rows=d.arts.map(a=>{const n=grNz(a),sa=d.ls.filter(l=>l.art===a.id),c=d.Z.map(T=>{if(!sizes(a).some(s=>n(s)===T))return null;return{b:stAT(a,T,d.F),v:sa.filter(l=>l.nz===T).reduce((t,l)=>t+l.menge,0)}}),B=c.reduce((t,x)=>t+(x?x.b:0),0),V=c.reduce((t,x)=>t+(x?x.v:0),0);return{a,c,B,V}}).sort((x,y)=>y.V-x.V||y.B-x.B);
  const lim=ui.grAll?rows:rows.slice(0,25),mix=d.mem.length>1,q=x=>x.b+x.v?Math.round(x.v/(x.b+x.v)*100):0;
  const cell=x=>{if(x==null)return'<td class="n grbv na">–</td>';const v=M==='b'?x.b:M==='v'?x.v:q(x),cls=x.b===0&&x.v>0?' fehlt':M==='b'&&x.b===0?' leer':'';return M==='q'?`<td class="n grh" style="--q:${q(x)}%">${v} %</td>`:`<td class="n grbv${cls}">${v||(M==='v'?'<span class="mut">0</span>':0)}</td>`};
@@ -3132,7 +3144,7 @@ function lpFindView(f){const q=String(ui.lpq2||'').trim().toLowerCase();
  return srch+as.map(({a,n})=>{const std=lpStd(f,a.id),rt=lpRoute(f);return`<section class="card mt lpfa"><div class="ch"><div class="fwa">${thumb(a)}<span><b>${esc(a.bez)}</b><small>Nr. ${esc(a.nr)} · ${esc(lname(a.lief))} · ${n} Stk. auf Plätzen</small></span></div><div class="lpstd">${std?`<span class="lpchip std" title="Standardplatz">★ ${esc(std)}</span>`:'<span class="mut">kein Standardplatz</span>'}<button class="lk" data-a="lpStdDlg" data-art="${a.id}">${std?'ändern':'festlegen'}</button></div></div>
   <div class="lpszs">${sizes(a).map(s=>{const l=lpOf(f,a.id,s).sort((x,y)=>ZORD.std.indexOf(x.z)-ZORD.std.indexOf(y.z)||rt(x.b,y.b));return`<div class="lpsz"><b>${esc(s)}</b><div>${l.length?l.map(x=>`<button class="lpchip${x.z==='K'?'':' z'+x.z}" data-a="lpOpen" data-k="${x.b}">${esc(x.b.length>3?x.b:LPZ[x.z])}<em>${x.m}</em></button>`).join(''):'<span class="mut">—</span>'}</div></div>`}).join('')}</div></section>`}).join('')}
 A.lpStdDlg=d=>{const f=lpF(),a=art(d.art),cur=lpStd(f,a.id),sg=lpSug(f,a.id,sizes(a)[0],1,true);
- modal(`<h2 style="margin-top:0">Standardplatz</h2><p class="lead keep">${esc(a.bez)}. Beim Einlagern wird dieser Platz immer zuerst vorgeschlagen. Sinnvoll für Renner, die immer am selben Platz liegen sollen.</p><div class="fg">${field('Platz',`<select id="lpStdSel" class="w100"><option value="">kein Standardplatz</option>${lpLager(f).filter(b=>b.zone==='K').sort(lpRoute(f)).map(b=>`<option value="${b.id}"${b.id===(cur||'')?' selected':''}>${b.id}${b.id===sg.b&&!cur?' · Vorschlag':''}</option>`).join('')}</select>`)}</div><div class="row mt" style="justify-content:flex-end;gap:8px"><button class="g" data-a="close">Abbrechen</button><button class="b" data-a="lpStdSave" data-art="${a.id}">Speichern</button></div>`,true);return false};
+ modal(`<h2 style="margin-top:0">Standardplatz</h2><p class="lead keep" style="margin:0 0 10px"><b>${esc(a.bez)}</b></p><p class="lead keep">Beim Einlagern wird dieser Platz immer zuerst vorgeschlagen. Sinnvoll für Renner, die immer am selben Platz liegen sollen.</p><div class="fg">${field('Platz',`<select id="lpStdSel" class="w100"><option value="">kein Standardplatz</option>${lpLager(f).filter(b=>b.zone==='K').sort(lpRoute(f)).map(b=>`<option value="${b.id}"${b.id===(cur||'')?' selected':''}>${b.id}${b.id===sg.b&&!cur?' · Vorschlag':''}</option>`).join('')}</select>`)}</div><div class="row mt" style="justify-content:flex-end;gap:8px"><button class="g" data-a="close">Abbrechen</button><button class="b" data-a="lpStdSave" data-art="${a.id}">Speichern</button></div>`,true);return false};
 A.lpStdSave=d=>{const v=$('#lpStdSel').value;lpSetStd(lpF(),d.art,v);closeModal();toast(v?'Standardplatz '+v+' gesetzt':'Standardplatz entfernt')};
 /* Nachschub */
 function lpNachView(f,l){if(!l.length)return`<section class="card mt">${empty('Kein Nachschub nötig. Jede Größe mit Reservebestand liegt auch am Kommissionierplatz.')}</section>`;
@@ -3219,6 +3231,12 @@ A.vsGo=d=>{const l=bestellvorschlag(+(ui.vt||30),''),sel=$$('.vs_'+d.l+':checked
   const e=G_.p.find(p=>p[0]===m.par);if(e)e[1]=m.l;PG[m.par]={g:m.g,l:m.l,gl:G_.l};
   m.tabs.forEach(([id])=>{const o=P[id];if(!o)return;P[id]=(...x)=>{let h=o(...x);const bar=`<nav class="ptabs" aria-label="${esc(m.l)}">${m.tabs.map(([k,l])=>`<a href="#${k}" class="${k===id?'on':''}">${esc(l)}${ptCount(k)}</a>`).join('')}</nav>`;
    h=h.replace(/(<h1[^>]*>(?:<(?!\/h1)[^>]*>)*?<span>)[^<]*(<\/span>)/,'$1'+esc(m.l)+'$2');const j=h.indexOf('</header>');return j>=0?h.slice(0,j+9)+bar+h.slice(j+9):bar+h}})})})();
+/* Größenschlüssel beim Bestellen: Gesamtmenge auf Größen verteilen */
+function dKey(a){const r=G('raster',a.raster)||{},z=sizes(a);if(r.kurve&&z.some(s=>r.kurve[s]>0))return{sh:z.map(s=>r.kurve[s]||0),src:'Größenschlüssel '+r.name+(r.kurveTs?' vom '+dd(r.kurveTs):'')};
+ const ids=new Set(D.art.filter(x=>x.raster===a.raster&&x.wg===a.wg).map(x=>x.id)),ls=lines(sales(60,'')).filter(l=>ids.has(l.art)),c=z.map(s=>ls.filter(l=>l.size===s).reduce((t,l)=>t+l.menge,0)+.5),t=c.reduce((x,y)=>x+y,0);
+ return ls.length?{sh:c.map(x=>x/t),src:'Verkäufe der Warengruppe '+(G('wg',a.wg).name||'')+' in '+(r.name||'diesem Raster')+', letzte 60 Tage'}:{sh:z.map(()=>1/z.length),src:'gleichmäßig, noch keine Verkäufe'}}
+function dKeyRow(a){if(sizes(a).length<2)return'';const k=dKey(a);return`<div class="dkey"><label>Gesamtmenge<input class="q" id="dqN" type="number" min="1" placeholder="z. B. 60"></label><button class="g" data-a="dSplit">Nach Größenschlüssel verteilen</button><small class="mut">Quelle: ${esc(k.src)}</small></div>`}
+A.dSplit=()=>{const a=art(ui.draft.art),N=Math.round(+($('#dqN')||{}).value||0);if(!(N>0))return toast('Bitte eine Gesamtmenge eingeben.'),false;const z=sizes(a),k=dKey(a),t=k.sh.reduce((x,y)=>x+y,0)||1,m=lrem(N,k.sh.map(x=>x/t));z.forEach((s,i)=>{const el=document.getElementById('dq_'+s);if(el)el.value=m[i]||''});toast(N+' Stk. auf '+z.length+' Größen verteilt');return false};
 try{if(ui.page)render()}catch(e){}
 
 /* ---------- Eigene Auswahllisten statt Browser-Dropdowns ---------- */
@@ -3247,6 +3265,25 @@ const _stamm=P.stamm;P.stamm=()=>{if(ui.stab!=='raster')return _stamm();const h=
 
 /* Demo-Daten nach dem Laden von D ergänzen */
 try{grDemo();gaborDemo();grMig()}catch(e){console.warn(e)}
+
+/* Erklärtexte gehören hinter ein Fragezeichen neben der Überschrift, nicht als Absatz in die Fläche.
+   Status, Warnungen und Leerzustände bleiben sichtbar. */
+function tidyHelp(root,modal){const m=root||$('#main');if(!m)return;if(!modal&&['auto','agenten','start','ki','home'].includes(ui.page))return;
+ const attach=(h,html)=>{let q=h.querySelector(':scope > .qh');if(!q){h.insertAdjacentHTML('beforeend','<span class="qh" tabindex="0" role="button" aria-label="Erklärung"><i>?</i><span class="qhp"></span></span>');q=h.querySelector(':scope > .qh')}q.querySelector('.qhp').insertAdjacentHTML('beforeend','<p>'+html+'</p>')};
+ const pageHelp=html=>{if(modal){const h=m.querySelector('h2');if(h){attach(h,html);return true}return false}const hp=m.querySelector('#hpop');if(hp){hp.insertAdjacentHTML('beforeend','<p>'+html+'</p>');return true}return false};
+ const headFor=p=>{for(let s=p.previousElementSibling;s;s=s.previousElementSibling){if(s.matches('header.top,.fwh'))return s.querySelector('h1,h2')&&!s.matches('header.top')?s.querySelector('h2'):null;if(/^H[1-3]$/.test(s.tagName))return s;if(s.classList.contains('ch')){const h=s.querySelector('h2,h3');if(h)return h}}const c=p.closest('section.card,.card');return c&&c!==m?c.querySelector('.ch h2, h2, h3'):null};
+ /* 1. erklärende Absätze */
+ m.querySelectorAll('p.lead, .grnote, .grkn').forEach(p=>{if(!p.isConnected||p.closest('.empty,.lpfest,.hpop,.qhp,.dkey'))return;const t=p.textContent.trim();if(t.length<(modal?80:45))return;
+  const par=p.parentElement,busy=modal||[...par.children].some(c=>c!==p&&!/^(H[1-4]|P|SMALL)$/.test(c.tagName)&&!c.classList.contains('ch'));if(!busy)return;
+  const h=headFor(p);if(h)attach(h,p.innerHTML);else if(!pageHelp(p.innerHTML))return;p.remove()});
+ if(modal)return;
+ /* 2. Hinweissätze neben Feldern und Werkzeugleisten */
+ m.querySelectorAll('.ltool > span.mut, .row > span.mut, .row > small.mut').forEach(x=>{const t=x.textContent.trim();if(t.length<40||!/[.]$/.test(t)||x.closest('.ch,.dkey,table'))return;const h=headFor(x.parentElement);if(h)attach(h,x.innerHTML);else if(!pageHelp(x.innerHTML))return;x.remove()});
+ /* 3. erklärende Untertitel in Kartenköpfen, keine Werte */
+ m.querySelectorAll('.ch > small.mut, .ch > span.mut').forEach(x=>{const t=x.textContent.trim();if(t.length<28||/\d/.test(t))return;const h=x.parentElement.querySelector('h2,h3');if(!h)return;attach(h,x.innerHTML);x.remove()})}
+const _renderH=render;render=function(){const r=_renderH.apply(this,arguments);try{tidyHelp()}catch(e){console.warn(e)}return r};
+
+const _modalH=modal;modal=function(){const r=_modalH.apply(this,arguments);try{tidyHelp($('#modc'),true)}catch(e){console.warn(e)}return r};
 
 }
 </script></body></html>
