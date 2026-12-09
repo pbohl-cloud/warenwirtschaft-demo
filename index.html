@@ -617,6 +617,13 @@ tr.sel td{background:var(--acs)}
 .lpe{border:.3mm dashed #999;border-radius:2mm;height:30mm;padding:3mm 4mm;display:flex;flex-direction:column;justify-content:space-between;color:#000}
 .lpeh{display:flex;justify-content:space-between;align-items:flex-start}.lpeh b{font-size:20pt;letter-spacing:.02em;line-height:1}.lpeh small{font-size:7pt;text-align:right;color:#444;line-height:1.3}
 .lpvon{font-size:12px}
+.ptabs{display:flex;gap:4px;flex-wrap:wrap;margin:-4px 0 18px;padding:4px;background:var(--soft);border:1px solid var(--line);border-radius:8px;width:max-content;max-width:100%}
+.ptabs a{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:6px;font-size:13.5px;font-weight:600;color:var(--mut);text-decoration:none}.ptabs a:hover{color:var(--ink)}.ptabs a.on{background:var(--panel);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.ptabs em{font-style:normal;font-size:11px;font-weight:700;background:var(--warn,#c78a00);color:#fff;border-radius:9px;padding:1px 6px}
+.vsm td{vertical-align:middle}.vsz{display:flex;flex-wrap:wrap;gap:4px}
+.vsc1{display:flex;flex-direction:column;align-items:center;gap:2px;width:52px}.vsc1 small{font-size:11px;font-weight:600;color:var(--mut)}.vsc1 input{width:52px;height:32px;text-align:center;padding:0 2px;font-variant-numeric:tabular-nums;font-weight:600}
+.vsc1.off i{display:flex;align-items:center;justify-content:center;width:52px;height:32px;border:1px dashed var(--line);border-radius:5px;color:var(--line);font-style:normal}
+.vsc1 input{-moz-appearance:textfield}.vsc1 input::-webkit-inner-spin-button,.vsc1 input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head><body>
 <div class="banner" id="banner" hidden></div>
 <div class="app"><nav class="side" id="nav" aria-label="Hauptmenü"></nav><div class="col"><div class="topbar" id="topbar"></div><main id="main"><p class="mut">Warenwirtschaft wird geladen …</p></main></div></div>
@@ -3177,6 +3184,42 @@ A.lsLbl=d=>{const f=d.f,bins=d.k?[lpBin(f,d.k)]:lpBins(f).filter(b=>b.id.startsW
  const h=_s(),a=h.indexOf('<div class="chips mb">'),b=h.indexOf('</div>',a);return h.slice(0,b)+chip+h.slice(b)}})();
 /* Artikel: Lagerplätze-Karte zeigt Standardplatz */
 const _ab4=artBestand;artBestand=function(a){let h=_ab4(a);const fs=D.filialen.filter(f=>lpChaos(f.id)&&lpStd(f.id,a.id));if(!fs.length)return h;return h.replace('<h2>Lagerplätze</h2>','<h2>Lagerplätze</h2><span class="mut">Standardplatz '+fs.map(f=>esc(f.name)+' ★ '+esc(lpStd(f.id,a.id))).join(', ')+'</span>')};
+
+/* ---------- Navigation entschlacken: zusammengehörige Seiten als Reiter einer Seite ----------
+   Die bisherigen Adressen bleiben erreichbar, sie erscheinen nur nicht mehr einzeln im Menü. */
+const MERGE=[
+ {par:'ausgleich',g:'lager',l:'Umlagerungen',tabs:[['ausgleich','Vorschläge'],['umlag','Neue Umlagerung'],['ls','Lieferscheine und Transit']]},
+ {par:'inventur',g:'lager',l:'Inventur und Korrektur',tabs:[['inventur','Inventur'],['korr','Bestandskorrektur']]},
+ {par:'vorschlag',g:'einkauf',l:'Bestellvorschläge',tabs:[['vorschlag','Nach Abverkauf'],['nos','NOS-Sollbestand']]},
+ {par:'best',g:'einkauf',l:'Bestellungen',tabs:[['best','Bestellungen'],['neu','Neue Bestellung']]},
+ {par:'abverkauf',g:'auswert',l:'Artikelanalyse',tabs:[['abverkauf','Abverkauf'],['topflop','Bestseller und Ladenhüter'],['reichweite','Reichweite'],['alter','Lageralter und Bewertung']]}];
+const MOVE=[['frech','lager','buch','Interne Verrechnung']];
+
+/* Zähler an den Reitern: nur was wirklich zu tun ist */
+function ptCount(k){if(k==='ls'){const n=(D.ls||[]).filter(l=>l.status==='unterwegs').length;return n?` <em>${n}</em>`:''}return''}
+/* Menü-Badge der Umlagerungen zeigt Lieferscheine unterwegs statt Vorschlagszahl */
+const _pcN=pcount;pcount=function(id){if(id==='ausgleich')return _pcN('ls');if(id==='vorschlag'){const a=_pcN('vorschlag');return a?[a[0],'o']:a}return _pcN(id)};
+/* ---------- Bestellvorschläge als Größenmatrix: eine Zeile je Artikel, Größen nebeneinander ---------- */
+P.vorschlag=()=>{const t=+(ui.vt||30),l=bestellvorschlag(t,''),byL={};l.forEach((x,i)=>{if(!afOk('vorschlag',x.art))return;const li=art(x.art).lief;byL[li]=byL[li]||{};(byL[li][x.art]=byL[li][x.art]||[]).push({...x,i})});
+ const sold=lines(sales(30,'')),sa=a=>sold.filter(z=>z.art===a).reduce((s,z)=>s+z.menge,0);
+ const card_=([li,arts])=>{const L=G('lieferanten',li),all=Object.values(arts).flat(),w=all.reduce((s,x)=>s+x.menge*art(x.art).ek,0),n=all.reduce((s,x)=>s+x.menge,0);
+  return`<section class="card mt vsc"><div class="ch"><div><h2>${esc(L.name)}</h2><small class="mut">Lieferzeit ${L.lz} Tage · Mindestbestellwert ${eur(L.mbw)} · Rabatt ${L.rabatt} %</small></div><div class="row" style="align-items:center;gap:12px"><span class="${w<L.mbw?'neg':''}"><b>${n} Stk.</b> · ${eur(w)}${w<L.mbw?' · unter Mindestwert':''}</span><button class="b" data-a="vsGo" data-l="${li}">Nachorder anlegen</button></div></div>
+  <table class="dense vsm"><thead><tr><th style="width:32px"><input type="checkbox" checked data-all="vs_${li}" aria-label="Alle"></th><th>Artikel</th><th>Vorschlag je Größe</th><th class="n">verkauft 30 T.</th><th class="n">Bestand</th><th class="n">Menge</th></tr></thead><tbody>
+  ${Object.entries(arts).map(([aid,xs])=>{const a=art(aid),bs=sizes(a).reduce((s,z)=>s+D.filialen.reduce((u,f)=>u+st(a.id,z,f.id),0),0),m=xs.reduce((s,x)=>s+x.menge,0);
+   return`<tr><td><input type="checkbox" class="vs_${li}" data-is="${xs.map(x=>x.i).join(',')}" checked aria-label="Auswählen"></td><td><div class="fwa">${thumb(a)}<span><b>${esc(a.bez)}</b><small>Nr. ${esc(a.nr)}${xs.some(x=>x.unter)?' · unter Meldebestand':''}</small></span></div></td>
+   <td><div class="vsz">${sizes(a).map(z=>{const x=xs.find(y=>y.size===z);return x?`<label class="vsc1" title="Größe ${esc(z)}: Bestand ${x.b}, bestellt ${x.o}, Ø ${num(x.v)} pro Tag"><small>${esc(z)}</small><input type="number" min="0" id="vsm_${x.i}" value="${x.menge}" aria-label="Menge Größe ${esc(z)}"></label>`:`<span class="vsc1 off"><small>${esc(z)}</small><i>·</i></span>`}).join('')}</div></td>
+   <td class="n">${sa(a.id)}</td><td class="n">${bs}</td><td class="n"><b>${m}</b></td></tr>`}).join('')}</tbody></table></section>`};
+ return head('Bestellvorschläge','Eine Zeile je Artikel, die Größen nebeneinander wie auf dem Orderblatt. Berechnet aus dem Abverkauf der letzten 30 Tage, Lieferzeit, Meldebestand und bereits bestellter Ware. Saisonware ist ausgenommen.')+
+ `${afBar('vorschlag')}<div class="row mb" style="align-items:flex-end;gap:14px">${field('Bedarf decken für',`<div class="seg">${[14,30,60].map(d=>`<button class="${t===d?'on':''}" data-a="vsT" data-k="${d}">${d} Tage</button>`).join('')}</div>`)}<span class="mut" style="padding-bottom:9px">Feld leeren oder 0 eintragen, um eine Größe nicht zu bestellen.</span></div>
+ ${Object.keys(byL).length?Object.entries(byL).map(card_).join(''):empty('Kein Bedarf. Alle Artikel sind ausreichend bevorratet oder bestellt.')}`};
+A.vsT=d=>{ui.vt=+d.k};
+A.vsGo=d=>{const l=bestellvorschlag(+(ui.vt||30),''),sel=$$('.vs_'+d.l+':checked').flatMap(c=>c.dataset.is.split(',').map(i=>{const x=l[+i];return x?{...x,menge:+($('#vsm_'+i)||{}).value||0}:null})).filter(x=>x&&x.menge>0);if(!sel.length)return toast('Nichts ausgewählt.'),false;const b=bestellungAnlegen(sel,'Nachorder');toast('Nachorder '+b.map(x=>x.nr).join(', ')+' angelegt')};
+(function(){MOVE.forEach(([id,from,to,l])=>{const F=NAV.find(g=>g.id===from),T=NAV.find(g=>g.id===to),i=F.p.findIndex(p=>p[0]===id);if(i<0)return;F.p.splice(i,1);T.p.splice(T.p.length-1,0,[id,l]);PG[id]={g:to,l,gl:T.l}});
+ MERGE.forEach(m=>{const G_=NAV.find(g=>g.id===m.g);m.tabs.forEach(([id,l])=>{NAV.forEach(g=>{const i=g.p.findIndex(p=>p[0]===id);if(i>=0&&id!==m.par)g.p.splice(i,1)});if(id!==m.par)PG[id]={g:m.g,l:m.l+' · '+l,gl:G_.l,par:m.par}});
+  const e=G_.p.find(p=>p[0]===m.par);if(e)e[1]=m.l;PG[m.par]={g:m.g,l:m.l,gl:G_.l};
+  m.tabs.forEach(([id])=>{const o=P[id];if(!o)return;P[id]=(...x)=>{let h=o(...x);const bar=`<nav class="ptabs" aria-label="${esc(m.l)}">${m.tabs.map(([k,l])=>`<a href="#${k}" class="${k===id?'on':''}">${esc(l)}${ptCount(k)}</a>`).join('')}</nav>`;
+   h=h.replace(/(<h1[^>]*>(?:<(?!\/h1)[^>]*>)*?<span>)[^<]*(<\/span>)/,'$1'+esc(m.l)+'$2');const j=h.indexOf('</header>');return j>=0?h.slice(0,j+9)+bar+h.slice(j+9):bar+h}})})})();
+try{if(ui.page)render()}catch(e){}
 
 /* ---------- Eigene Auswahllisten statt Browser-Dropdowns ---------- */
 (()=>{let pop=null,sel=null,idx=-1,items=[],q='';
